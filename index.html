@@ -105,34 +105,24 @@
                     .catch(err => console.log('Xatolik:', err));
             });
         }
-        let deferredPrompt;
+let deferredPrompt;
 const installBtn = document.getElementById('installBtn');
 
 window.addEventListener('beforeinstallprompt', (e) => {
-    // Brauzerning standart oynasini to'xtatib turamiz
+    console.log('O‘rnatishga tayyorman!'); // Konsolda buni ko'rishingiz kerak
     e.preventDefault();
-    // Hodisani saqlab qo'yamiz
     deferredPrompt = e;
-    // Yashirin tugmani ko'rsatamiz
-    installBtn.classList.remove('hidden');
-
-    installBtn.addEventListener('click', async () => {
-        // O'rnatish oynasini ko'rsatamiz
-        deferredPrompt.prompt();
-        // Foydalanuvchi nima deb javob berganini tekshiramiz
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`Foydalanuvchi tanlovi: ${outcome}`);
-        // Tugmani qayta yashiramiz
-        deferredPrompt = null;
-        installBtn.classList.add('hidden');
-    });
+    installBtn.classList.remove('hidden'); // Tugmani ko'rsatish
 });
 
-// Agar ilova allaqachon o'rnatilgan bo'lsa, tugmani yashiramiz
-window.addEventListener('appinstalled', () => {
-    installBtn.classList.add('hidden');
-    deferredPrompt = null;
-    console.log("Ilova o'rnatildi!");
+installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`Foydalanuvchi tanlovi: ${outcome}`);
+        deferredPrompt = null;
+        installBtn.classList.add('hidden');
+    }
 });
     </script>
 </body>
