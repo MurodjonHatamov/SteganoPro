@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SteganoPro</title>
+    <link rel="icon" href="./imgs/icon.svg">
+    <link rel="manifest" href="./manifest.json">
+<script src="./tailwind.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./main.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen">
+
+    <div class="max-w-3xl mx-auto px-6 py-10">
+        <div class="flex justify-between items-center mb-12">
+            <div class="flex items-center gap-2">
+                <div class="p-2 bg-indigo-600 rounded-lg text-white">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-2xl font-extrabold tracking-tight">Stegano<span class="text-indigo-600">Pro</span></h1>
+            </div>
+            <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:ring-2 ring-indigo-500 transition-all">
+                <i data-lucide="sun" id="sunIcon" class="hidden dark:block w-5 h-5 text-yellow-400"></i>
+                <i data-lucide="moon" id="moonIcon" class="block dark:hidden w-5 h-5 text-slate-600"></i>
+            </button>
+        </div>
+<button id="installBtn" class="hidden flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-all shadow-lg">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+        <polyline points="7 10 12 15 17 10"></polyline>
+        <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <span>Ilovani yuklash</span>
+</button>
+        <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden glass border border-slate-200 dark:border-slate-800">
+            
+            <div class="flex border-b border-slate-100 dark:border-slate-800">
+              <button id="tabEncBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 tab-active transition-all">
+    <i data-lucide="lock" class="w-4 h-4"></i> Yashirish
+</button>
+<button id="tabDecBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 text-slate-400 hover:text-indigo-500 transition-all">
+    <i data-lucide="unlock" class="w-4 h-4"></i> O'qish
+</button>
+            </div>
+
+            <div class="p-8">
+                <div id="sectionEncode" class="space-y-6 animate-in fade-in duration-500">
+                    <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-indigo-400 transition-all">
+                        <div id="encPlaceholder" class="flex flex-col items-center">
+                            <i data-lucide="upload-cloud" class="w-10 h-10 text-slate-400 mb-2"></i>
+                            <p class="text-sm font-medium text-slate-500">Rasm yuklash</p>
+                        </div>
+                        <div id="encPreviewContainer" class="preview-container hidden">
+                            <img id="encImg" src="" />
+                        </div>
+                        <input type="file" id="inputImgEnc" class="hidden" accept="image/*"/>
+                    </label>
+
+                    <div class="space-y-2">
+                        <label class="text-xs font-bold uppercase tracking-widest text-slate-400 ml-1">Maxfiy xabar</label>
+                        <textarea id="msgEnc" rows="3" class="w-full bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-4 outline-none focus:ring-2 ring-indigo-500/50 transition-all" placeholder="Maxfiy xabarni kiriting..."></textarea>
+                    </div>
+
+                    <button id="btnEncode" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/30 flex justify-center items-center gap-2 active:scale-[0.98] transition-all">
+                        <i data-lucide="zap" class="w-5 h-5"></i> Yashirish va Yuklash
+                    </button>
+                </div>
+
+                <div id="sectionDecode" class="hidden space-y-6 animate-in fade-in duration-500">
+                    <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-emerald-400 transition-all">
+                        <div id="decPlaceholder" class="flex flex-col items-center">
+                            <i data-lucide="search" class="w-10 h-10 text-slate-400 mb-2"></i>
+                            <p class="text-sm font-medium text-slate-500">Shifrlangan rasmni tanlang
+                                <span class="block text-[10px] text-center font-medium  text-slate-400">PNG mormatda bo'lishi zarur</span>
+                            </p>
+                        </div>
+                        <div id="decPreviewContainer" class="preview-container hidden">
+                            <img id="decImg" src="" />
+                        </div>
+                        <input  type="file" id="inputImgDec" class="hidden" accept="image/*,.pdf"/>
+                    </label>
+
+                    <button id="btnDecode" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/30 flex justify-center items-center gap-2 active:scale-[0.98] transition-all">
+                        <i data-lucide="eye" class="w-5 h-5"></i> Xabarni O'qish
+                    </button>
+
+                    <div id="resultBox" class="hidden p-5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-2xl">
+                        <span class="text-[10px] font-black uppercase text-emerald-600 dark:text-emerald-400 tracking-tighter">Natija:</span>
+                        <p id="finalMsg" class="mt-1 text-slate-700 dark:text-slate-200 font-semibold"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="c" class="hidden"></canvas>
+    <script src="./main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('PWA tayyor!'))
+                    .catch(err => console.log('Xatolik:', err));
+            });
+        }
+        let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    // Brauzerning standart oynasini to'xtatib turamiz
+    e.preventDefault();
+    // Hodisani saqlab qo'yamiz
+    deferredPrompt = e;
+    // Yashirin tugmani ko'rsatamiz
+    installBtn.classList.remove('hidden');
+
+    installBtn.addEventListener('click', async () => {
+        // O'rnatish oynasini ko'rsatamiz
+        deferredPrompt.prompt();
+        // Foydalanuvchi nima deb javob berganini tekshiramiz
+        const { outcome } = await deferredPrompt.userChoice;
+        console.log(`Foydalanuvchi tanlovi: ${outcome}`);
+        // Tugmani qayta yashiramiz
+        deferredPrompt = null;
+        installBtn.classList.add('hidden');
+    });
+});
+
+// Agar ilova allaqachon o'rnatilgan bo'lsa, tugmani yashiramiz
+window.addEventListener('appinstalled', () => {
+    installBtn.classList.add('hidden');
+    deferredPrompt = null;
+    console.log("Ilova o'rnatildi!");
+});
+    </script>
+</body>
+</html>
