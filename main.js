@@ -7,13 +7,7 @@ tailwind.config = {
         }
     }
 };
-window.addEventListener('load', () => {
-    if (typeof lucide !== 'undefined') {
-        lucide.createIcons();
-    } else {
-        console.warn("Lucide yuklanmadi, ikonkalarni SVG-ga o'tkazish tavsiya etiladi.");
-    }
-});
+
 
 
 const doc = document.documentElement;
@@ -41,7 +35,7 @@ const resultBox = document.getElementById('resultBox');
 const cvs = document.getElementById('c');
 const ctx = cvs.getContext('2d');
 
-lucide.createIcons();
+
 doc.classList.add(localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
 
 themeToggle.addEventListener('click', () => {
