@@ -6,50 +6,48 @@
     <title>SteganoPro</title>
     <link rel="icon" href="./imgs/icon.svg">
     <link rel="manifest" href="./manifest.json">
-<script src="./tailwind.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./tailwind.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./main.css">
 </head>
-<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen font-['Plus_Jakarta_Sans']">
 
     <div class="max-w-3xl mx-auto px-6 py-10">
         <div class="flex justify-between items-center mb-12">
             <div class="flex items-center gap-2">
                 <div class="p-2 bg-indigo-600 rounded-lg text-white">
-                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
                 </div>
                 <h1 class="text-2xl font-extrabold tracking-tight">Stegano<span class="text-indigo-600">Pro</span></h1>
             </div>
             <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:ring-2 ring-indigo-500 transition-all">
-                <i data-lucide="sun" id="sunIcon" class="hidden dark:block w-5 h-5 text-yellow-400"></i>
-                <i data-lucide="moon" id="moonIcon" class="block dark:hidden w-5 h-5 text-slate-600"></i>
+                <svg id="sunIcon" class="hidden dark:block w-5 h-5 text-yellow-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                <svg id="moonIcon" class="block dark:hidden w-5 h-5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
             </button>
         </div>
-<button id="installBtn" class="hidden flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-all shadow-lg">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-        <polyline points="7 10 12 15 17 10"></polyline>
-        <line x1="12" y1="15" x2="12" y2="3"></line>
-    </svg>
-    <span>Ilovani yuklash</span>
-</button>
+
+        <button id="installBtn" class="hidden flex items-center gap-2 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-all shadow-lg mb-6">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Ilovani yuklash</span>
+        </button>
+
         <div class="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl overflow-hidden glass border border-slate-200 dark:border-slate-800">
-            
             <div class="flex border-b border-slate-100 dark:border-slate-800">
-              <button id="tabEncBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 tab-active transition-all">
-    <i data-lucide="lock" class="w-4 h-4"></i> Yashirish
-</button>
-<button id="tabDecBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 text-slate-400 hover:text-indigo-500 transition-all">
-    <i data-lucide="unlock" class="w-4 h-4"></i> O'qish
-</button>
+                <button id="tabEncBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 tab-active transition-all">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> 
+                    Yashirish
+                </button>
+                <button id="tabDecBtn" class="flex-1 py-5 text-sm font-bold flex justify-center items-center gap-2 text-slate-400 hover:text-indigo-500 transition-all">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg> 
+                    O'qish
+                </button>
             </div>
 
             <div class="p-8">
                 <div id="sectionEncode" class="space-y-6 animate-in fade-in duration-500">
                     <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-indigo-400 transition-all">
                         <div id="encPlaceholder" class="flex flex-col items-center">
-                            <i data-lucide="upload-cloud" class="w-10 h-10 text-slate-400 mb-2"></i>
+                            <svg class="w-10 h-10 text-slate-400 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"></path><path d="M12 12v9"></path><path d="m16 16-4-4-4 4"></path></svg>
                             <p class="text-sm font-medium text-slate-500">Rasm yuklash</p>
                         </div>
                         <div id="encPreviewContainer" class="preview-container hidden">
@@ -64,26 +62,28 @@
                     </div>
 
                     <button id="btnEncode" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/30 flex justify-center items-center gap-2 active:scale-[0.98] transition-all">
-                        <i data-lucide="zap" class="w-5 h-5"></i> Yashirish va Yuklash
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+                        Yashirish va Yuklash
                     </button>
                 </div>
 
                 <div id="sectionDecode" class="hidden space-y-6 animate-in fade-in duration-500">
                     <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-emerald-400 transition-all">
                         <div id="decPlaceholder" class="flex flex-col items-center">
-                            <i data-lucide="search" class="w-10 h-10 text-slate-400 mb-2"></i>
+                            <svg class="w-10 h-10 text-slate-400 mb-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
                             <p class="text-sm font-medium text-slate-500">Shifrlangan rasmni tanlang
-                                <span class="block text-[10px] text-center font-medium  text-slate-400">PNG mormatda bo'lishi zarur</span>
+                                <span class="block text-[10px] text-center font-medium text-slate-400">PNG formatda bo'lishi zarur</span>
                             </p>
                         </div>
                         <div id="decPreviewContainer" class="preview-container hidden">
                             <img id="decImg" src="" />
                         </div>
-                        <input  type="file" id="inputImgDec" class="hidden" accept="image/*,.pdf"/>
+                        <input type="file" id="inputImgDec" class="hidden" accept="image/*"/>
                     </label>
 
                     <button id="btnDecode" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-2xl shadow-lg shadow-emerald-500/30 flex justify-center items-center gap-2 active:scale-[0.98] transition-all">
-                        <i data-lucide="eye" class="w-5 h-5"></i> Xabarni O'qish
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        Xabarni O'qish
                     </button>
 
                     <div id="resultBox" class="hidden p-5 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-2xl">
@@ -100,30 +100,32 @@
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/sw.js')
-                    .then(reg => console.log('PWA tayyor!'))
+                // Service worker yo'lini './' qilib tekshiring
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('PWA ro\'yxatdan o\'tdi!'))
                     .catch(err => console.log('Xatolik:', err));
             });
         }
-let deferredPrompt;
-const installBtn = document.getElementById('installBtn');
 
-window.addEventListener('beforeinstallprompt', (e) => {
-    console.log('O‘rnatishga tayyorman!'); // Konsolda buni ko'rishingiz kerak
-    e.preventDefault();
-    deferredPrompt = e;
-    installBtn.classList.remove('hidden'); // Tugmani ko'rsatish
-});
+        let deferredPrompt;
+        const installBtn = document.getElementById('installBtn');
 
-installBtn.addEventListener('click', async () => {
-    if (deferredPrompt) {
-        deferredPrompt.prompt();
-        const { outcome } = await deferredPrompt.userChoice;
-        console.log(`Foydalanuvchi tanlovi: ${outcome}`);
-        deferredPrompt = null;
-        installBtn.classList.add('hidden');
-    }
-});
+        window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('O‘rnatish prompti tayyor!');
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.classList.remove('hidden');
+        });
+
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                console.log(`Foydalanuvchi qarori: ${outcome}`);
+                deferredPrompt = null;
+                installBtn.classList.add('hidden');
+            }
+        });
     </script>
 </body>
 </html>

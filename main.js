@@ -7,6 +7,13 @@ tailwind.config = {
         }
     }
 };
+window.addEventListener('load', () => {
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    } else {
+        console.warn("Lucide yuklanmadi, ikonkalarni SVG-ga o'tkazish tavsiya etiladi.");
+    }
+});
 
 
 const doc = document.documentElement;
