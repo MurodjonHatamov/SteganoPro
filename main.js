@@ -46,6 +46,9 @@ themeToggle.addEventListener('click', () => {
 function switchTab(type) {
     const isEnc = type === 'encode';
     
+
+
+    
     // Bo'limlarni ko'rsatish/yashirish
     sectionEnc.classList.toggle('hidden', !isEnc);
     sectionDec.classList.toggle('hidden', isEnc);
