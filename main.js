@@ -1,4 +1,6 @@
 
+console.log('main.js loaded');
+
 tailwind.config = {
     darkMode: 'class',
     theme: {
@@ -16,6 +18,10 @@ const tabEncBtn = document.getElementById('tabEncBtn');
 const tabDecBtn = document.getElementById('tabDecBtn');
 const sectionEnc = document.getElementById('sectionEncode');
 const sectionDec = document.getElementById('sectionDecode');
+
+// mobile bottom nav buttons
+const mobileEncBtn = document.getElementById('mobileEncBtn');
+const mobileDecBtn = document.getElementById('mobileDecBtn');
 
 const inputImgEnc = document.getElementById('inputImgEnc');
 const inputImgDec = document.getElementById('inputImgDec');
@@ -61,6 +67,10 @@ function switchTab(type) {
         // O'qish tabini o'chirish
         tabDecBtn.classList.remove('tab-active');
         tabDecBtn.classList.add('text-slate-400');
+
+        // mobile nav highlight
+        mobileEncBtn?.classList.add('text-indigo-500');
+        mobileDecBtn?.classList.remove('text-indigo-500');
     } else {
         // O'qish tabini aktiv qilish
         tabDecBtn.classList.add('tab-active');
@@ -69,11 +79,19 @@ function switchTab(type) {
         // Yashirish tabini o'chirish
         tabEncBtn.classList.remove('tab-active');
         tabEncBtn.classList.add('text-slate-400');
+
+        // mobile nav highlight
+        mobileDecBtn?.classList.add('text-indigo-500');
+        mobileEncBtn?.classList.remove('text-indigo-500');
     }
 }
 
 tabEncBtn.addEventListener('click', () => switchTab('encode'));
 tabDecBtn.addEventListener('click', () => switchTab('decode'));
+
+// mobile nav listeners
+mobileEncBtn?.addEventListener('click', () => switchTab('encode'));
+mobileDecBtn?.addEventListener('click', () => switchTab('decode'));
 
 function handlePreview(input, type) {
     if (input.files && input.files[0]) {
